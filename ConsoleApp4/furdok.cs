@@ -1,6 +1,6 @@
 ﻿using System.Security.Cryptography.X509Certificates;
 
-namespace StrandC
+namespace StrandCica
 {
     public class furdo
     {
