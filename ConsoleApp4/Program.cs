@@ -1,5 +1,4 @@
-﻿using StrandCica;
-using System.Security.Cryptography.X509Certificates;
+﻿using System.Security.Cryptography.X509Certificates;
 
 namespace StrandC
 {
@@ -41,7 +40,7 @@ namespace StrandC
         static void Main(string[] args)
         {
             List<furdo> list = new List<furdo>();
-            string[] sorok = File.ReadAllLines("C:\\Users\\szabob\\source\\repos\\StrandC\\strandadatok.txt").Skip(1).ToArray();
+            string[] sorok = File.ReadAllLines("C:\\Users\\szabob\\source\\repos\\ConsoleApp4\\ConsoleApp4\\strandadatok.txt").Skip(1).ToArray();
             foreach (string s in sorok)
             {
                 list.Add(new furdo(s));
