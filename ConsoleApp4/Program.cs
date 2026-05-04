@@ -1,4 +1,5 @@
-﻿using System.Security.Cryptography.X509Certificates;
+﻿using StrandCica;
+using System.Security.Cryptography.X509Certificates;
 
 namespace StrandC
 {
@@ -40,7 +41,7 @@ namespace StrandC
         static void Main(string[] args)
         {
             List<furdo> list = new List<furdo>();
-            string[] sorok = File.ReadAllLines("C:\\Users\\molnarda\\source\\repos\\StrandC\\strandadatok.txt").Skip(1).ToArray();
+            string[] sorok = File.ReadAllLines("C:\\Users\\szabob\\source\\repos\\StrandC\\strandadatok.txt").Skip(1).ToArray();
             foreach (string s in sorok)
             {
                 list.Add(new furdo(s));
@@ -66,7 +67,22 @@ namespace StrandC
                 }
             }
             Console.WriteLine($"9.feladat \r\n A legkisebb vizhofoku viz a(z): {min.nev} nevu furdobe van. \r\n");
+            Console.WriteLine($"A leghidegebb víz a(z) {min.nev}nevű fürdőben van. \r\n");
 
+            Console.WriteLine($"10. feladat\r\nkerem, adja meg a furdő nevet!");
+            string nev = Console.ReadLine();
+            furdo valasz = null;
+            foreach (var item in list)
+            {
+                if (item.nev == nev)
+
+                    valasz = item;
+
+            }
+            if (valasz != null)
+                Console.WriteLine($"A {valasz.telepules()} településen van, "+ $"az irányítószáma: " +
+                $"{valasz.IRSZ()}\r\n");
+            else Console.WriteLine("Nincs ilyen nevu fürdő!");
         }
 
     }
