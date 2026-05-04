@@ -1,34 +1,50 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Runtime.CompilerServices;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Security.Cryptography.X509Certificates;
 
-namespace ConsoleApp4
+namespace StrandC
 {
-    public class furdok
+    public class furdo
+    {
+        public String nev { get; set; }
 
-        public string nev { get; set; }
+        public int ar { get; set; }
 
-    public string cim { get; set; }
+        public String cim { get; set; }
 
-    public int ar { get; set; }
+        public int vizhofok { get; private set; }
 
-    public int vizhofok { get, privat set; }
+        public furdo(String sor)
+        {
+            string[] adatok = sor.Split(';');
+            nev = adatok[0];
+            cim = adatok[1];
+            ar = int.Parse(adatok[2]);
+            vizhofok = int.Parse(adatok[3]);
+        }
+
+        public String IRSZ()
+        {
+            return cim.Split(' ')[0];
+        }
+
+
+        public String telepules()
+        {
+            return cim.Split(' ')[1].Split(",")[0];
+        }
     }
-    public Furdo(String sor) {
-
-        string[] adatok = sor.Split(";");
-        Nev = adatok[0];
-        Cim = adatok[1];
-        Ár = int.Parse(adatok[2]);
-        Vizhőfok = int.Parse(adatok[3]);
 
 
-    public String IRSZ() {
-        return Cim.Split(" ")[0];
-    }
 
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            List<furdo> list = new List<furdo>();
+            string[] sorok = File.ReadAllLines("C:\\Users\\szabob\\source\\repos\\StrandC\\strandadatok.txt");
+            foreach (string s in sorok)
+            {
+                list.Add(new furdo(s));
+            }
+        }
     }
 }
